@@ -4,11 +4,11 @@
 
 # X Cleaner
 
-**پاکسازی هوشمند توییت‌ها، ریپلای‌ها و ریپست‌های شما در X**
+**Clean up your tweets, replies, and reposts on X — right from your browser**
 
 [![Manifest](https://img.shields.io/badge/Manifest-V3-2ea44f?style=for-the-badge)](./manifest.json)
-[![Platform](https://img.shields.io/badge/Platform-Chrome%20%7C%20Edge%20%7C%20Brave%20%7C%20Firefox-1d9bf0?style=for-the-badge)](#-نصب)
-[![Language](https://img.shields.io/badge/UI-فارسی-f97316?style=for-the-badge)](#)
+[![Platform](https://img.shields.io/badge/Platform-Chrome%20%7C%20Edge%20%7C%20Brave%20%7C%20Firefox-1d9bf0?style=for-the-badge)](#-installation)
+[![UI](https://img.shields.io/badge/UI-English-f97316?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-MIT-8b5cf6?style=for-the-badge)](./LICENSE)
 
 <br/>
@@ -17,144 +17,149 @@
 
 <br/>
 
-<sub>اکستنشن مرورگر برای حذف دسته‌جمعی پست‌های حساب شخصی شما در <a href="https://x.com">x.com</a> — سریع، ساده و تحت کنترل شما.</sub>
+<sub>A lightweight browser extension for bulk-cleaning your own posts on <a href="https://x.com">x.com</a> — simple, transparent, and under your control.</sub>
+
+<br/>
+
+**English** | [فارسی](./README.fa.md)
 
 </div>
 
 ---
 
-## ✨ معرفی
+## Overview
 
-**X Cleaner** یک اکستنشن سبک و متن‌باز است که به شما کمک می‌کند حساب X (توییتر سابق) خودتان را مرتب کنید. این ابزار مستقیم داخل مرورگر و از طریق رابط کاربری خود X کار می‌کند؛ بدون نیاز به API پولی، بدون ارسال داده به سرور شخص ثالث و بدون دسترسی به اطلاعات حساس شما.
+**X Cleaner** is a lightweight, open-source browser extension that helps you tidy up your X (formerly Twitter) account. It works directly in your browser through X's own web interface — no paid API, no third-party servers, and no access to your credentials beyond your existing logged-in session.
 
-> مناسب برای وقتی که می‌خواهید توییت‌ها/ریپلای‌های قدیمی را پاک کنید، ریپست‌ها را جمع کنید، یا حساب‌تان را برای شروعی تازه آماده کنید.
+> Useful when you want to delete old tweets/replies, undo reposts, or prepare your account for a fresh start.
 
-## 🚀 قابلیت‌ها
+## Features
 
-- **حذف توییت‌ها و ریپلای‌ها** — حذف خودکار پست‌های متعلق به حساب شما.
-- **لغو ریپست‌ها (Undo Repost)** — ریپست‌های انجام‌شده را یکی‌یکی برمی‌گرداند.
-- **تشخیص خودکار نام کاربری** — در صورت خالی گذاشتن فیلد، نام کاربری از پروفایل شما خوانده می‌شود.
-- **کنترل تأخیر بین عملیات** — تنظیم فاصله زمانی بین هر حذف (از ۵۰۰ تا ۵۰۰۰ میلی‌ثانیه) برای کاهش احتمال محدودیت نرخ (Rate Limit).
-- **آمار زنده** — نمایش تعداد حذف‌شده، ریپست لغوشده و موارد ناموفق.
-- **نوار وضعیت و پیشرفت** — مشاهده وضعیت لحظه‌ای عملیات داخل پاپ‌آپ.
-- **توقف فوری** — امکان توقف عملیات در هر لحظه.
-- **مدیریت خطا و محدودیت** — در صورت خطاهای متوالی، مکث هوشمند (Backoff) اعمال می‌کند و در صورت نیاز صفحه را تازه‌سازی می‌کند.
-- **رابط کاربری فارسی و راست‌به‌چپ** — طراحی تمیز با پشتیبانی از حالت روشن/تیره سیستم.
-- **حفظ وضعیت** — تنظیمات و شمارنده‌ها در `storage` مرورگر ذخیره می‌شوند.
+- **Delete tweets & replies** — Automatically removes posts that belong to your account.
+- **Undo reposts** — Reverts reposts one by one.
+- **Automatic username detection** — If you leave the username field empty, it detects it from your profile.
+- **Configurable delay** — Set the delay between actions (500–5000 ms) to reduce the chance of rate limits.
+- **Live stats** — Shows deleted, undone reposts, and failed counts in real time.
+- **Progress & status indicators** — See what the extension is doing at a glance.
+- **Stop anytime** — Halt the process immediately from the popup.
+- **Error/rate-limit handling** — Applies gradual backoff on repeated failures and reloads when needed.
+- **Clean Material-inspired UI** — Supports light/dark mode based on system preference.
+- **Persistent state** — Settings and counters are stored in browser `storage`.
 
-## 🧩 سازگاری مرورگرها
+## Browser Support
 
-این پروژه با **Manifest V3** ساخته شده و برای مرورگرهای مبتنی بر Chromium و فایرفاکس آماده شده است:
+Built with **Manifest V3** for Chromium-based browsers and Firefox:
 
-| مرورگر | وضعیت | روش نصب |
+| Browser | Status | Install method |
 |---|---:|---|
-| Google Chrome | ✅ پشتیبانی می‌شود | نصب دستی (Developer mode) |
-| Microsoft Edge | ✅ پشتیبانی می‌شود | نصب دستی (Developer mode) |
-| Brave | ✅ پشتیبانی می‌شود | نصب دستی (Developer mode) |
-| Opera / Vivaldi / Arc | ✅ معمولاً سازگار | نصب دستی از حالت توسعه‌دهنده |
-| Mozilla Firefox | ✅ پشتیبانی می‌شود (MV3) | نصب موقت/لود از `about:debugging` |
+| Google Chrome | ✅ Supported | Manual (Developer mode) |
+| Microsoft Edge | ✅ Supported | Manual (Developer mode) |
+| Brave | ✅ Supported | Manual (Developer mode) |
+| Opera / Vivaldi / Arc | ✅ Usually compatible | Manual (Developer mode) |
+| Mozilla Firefox | ✅ Supported (MV3) | Temporary load via `about:debugging` |
 
-> نکته: به دلیل وابستگی به ساختار DOM سایت X، در صورت تغییر رابط کاربری X ممکن است نیاز به به‌روزرسانی اکستنشن باشد.
+> Note: X Cleaner depends on X's current DOM structure. If X changes its UI, the extension may need an update.
 
-## 📦 نصب
+## Installation
 
-### کروم / اج / بریو (Chromium)
+### Chrome / Edge / Brave (Chromium)
 
-1. این مخزن را دانلود یا کلون کنید:
+1. Clone or download this repository:
    ```bash
    git clone https://github.com/MortalSyndrome/x-cleaner.git
    ```
-2. وارد صفحه اکستنشن‌ها شوید:
+2. Open the extensions page:
    - Chrome: `chrome://extensions`
    - Edge: `edge://extensions`
    - Brave: `brave://extensions`
-3. گزینه **Developer mode** را فعال کنید.
-4. روی **Load unpacked** کلیک کنید.
-5. پوشه پروژه (`x-cleaner`) را انتخاب کنید.
+3. Enable **Developer mode**.
+4. Click **Load unpacked**.
+5. Select the project folder (`x-cleaner`).
 
-### فایرفاکس (Firefox)
+### Firefox
 
-1. مخزن را دانلود/کلون کنید.
-2. آدرس `about:debugging#/runtime/this-firefox` را باز کنید.
-3. روی **Load Temporary Add-on...** کلیک کنید.
-4. فایل `manifest.json` داخل پوشه پروژه را انتخاب کنید.
+1. Clone/download the repository.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on...**.
+4. Select the `manifest.json` file inside the project folder.
 
-> برای نصب دائمی در فایرفاکس، امضای افزونه از طریق AMO لازم است.
+> For a permanent Firefox install, the add-on must be signed via AMO.
 
-## 🕹️ نحوه استفاده
+## Usage
 
-1. وارد حساب خودتان در [x.com](https://x.com) شوید.
-2. روی آیکون **X Cleaner** در نوار ابزار مرورگر کلیک کنید.
-3. مشخص کنید چه چیزهایی پاک شوند:
-   - توییت‌ها و ریپلای‌ها
-   - ریپست‌ها
-4. (اختیاری) نام کاربری را بدون `@` وارد کنید.
-5. مقدار **تأخیر بین هر حذف** را تنظیم کنید.
-6. روی **شروع پاکسازی** بزنید و تأیید کنید.
-7. اگر لازم شد، هر زمان با دکمه **توقف** عملیات را متوقف کنید.
+1. Log in to your account on [x.com](https://x.com).
+2. Click the **X Cleaner** icon in your browser toolbar.
+3. Choose what to clean:
+   - Tweets & replies
+   - Reposts
+4. (Optional) Enter your username without `@`.
+5. Adjust the **delay between deletions**.
+6. Click **Start cleaning** and confirm.
+7. Use **Stop** at any time if you need to pause.
 
-اکستنشن به‌صورت خودکار به صفحه `/<username>/with_replies` می‌رود و فرآیند حذف/لغو ریپست را انجام می‌دهد.
+The extension automatically navigates to `/<username>/with_replies` and processes matching items.
 
-## ⚙️ تنظیمات و رفتار
+## Settings & Behavior
 
-| گزینه | توضیح | مقدار پیش‌فرض |
+| Option | Description | Default |
 |---|---|---:|
-| حذف توییت‌ها و ریپلای‌ها | حذف پست‌های متعلق به حساب شما | فعال |
-| لغو ریپست‌ها | Undo Repost برای ریپست‌های شما | فعال |
-| نام کاربری | در صورت خالی بودن، به‌صورت خودکار تشخیص داده می‌شود | خالی |
-| تأخیر بین عملیات | فاصله بین هر عملیات (ms) | `1200` |
+| Delete tweets & replies | Deletes posts owned by your account | On |
+| Undo reposts | Undoes your reposts | On |
+| Username | Auto-detected when left empty | Empty |
+| Delay between actions | Time between actions (ms) | `1200` |
 
-**مکانیسم ایمنی/پایداری:**
-- در صورت نبود مورد جدید، صفحه اسکرول می‌شود تا پست‌های قدیمی‌تر بارگذاری شوند.
-- در خطاهای متوالی، یک مکث افزایشی اعمال می‌شود تا احتمال محدودیت X کاهش یابد.
-- اگر چند چرخه خطای پیاپی رخ دهد، عملیات متوقف و پیام راهنما نمایش داده می‌شود.
+**Safety/stability behavior:**
+- If no matching posts are visible, it scrolls to load older posts.
+- On repeated failures, it applies an increasing backoff to reduce rate-limit risk.
+- After several failed backoff cycles, it stops and shows a guidance message.
 
-## 🔒 حریم خصوصی و دسترسی‌ها
+## Privacy & Permissions
 
-این اکستنشن فقط برای کار روی `x.com` و `twitter.com` طراحی شده است.
+This extension is designed to work only on `x.com` and `twitter.com`.
 
-| دسترسی | دلیل استفاده |
+| Permission | Why it's needed |
 |---|---|
-| `storage` | ذخیره تنظیمات و وضعیت عملیات |
-| `scripting` | تزریق اسکریپت محتوا در تب فعال هنگام شروع |
-| `activeTab` | تعامل با تب فعال کاربر |
-| `host_permissions` | اجرا روی دامنه‌های X/Twitter |
+| `storage` | Save settings and operation state |
+| `scripting` | Inject the content script into the active tab when started |
+| `activeTab` | Interact with the active tab |
+| `host_permissions` | Run on X/Twitter domains |
 
-- هیچ سرور خارجی، آنالیتیک یا ردیابی در پروژه وجود ندارد.
-- عملیات حذف/لغو ریپست با همان نشست لاگین‌شده شما در X انجام می‌شود.
+- No external servers, analytics, or tracking.
+- Deletions/undo actions are performed using your existing X session in the browser.
 
-## ⚠️ هشدارهای مهم
+## Important Notes
 
-- **حذف پست‌ها در X غیرقابل بازگشت است.** قبل از شروع، در صورت نیاز از داده‌های خود بکاپ بگیرید (`Settings > Your account > Download an archive of your data`).
-- استفاده سنگین و سریع ممکن است باعث **محدودیت موقت** از سمت X شود؛ تأخیر بالاتر انتخاب کنید.
-- این ابزار با حساب شخصی شما کار می‌کند؛ مسئولیت استفاده بر عهده کاربر است.
+- **Deleting posts on X is permanent.** Back up your data first if needed (`Settings > Your account > Download an archive of your data`).
+- Aggressive/fast usage may trigger temporary X rate limits; use a higher delay if needed.
+- You are responsible for how you use this tool on your own account.
 
-## 🛠️ ساختار پروژه
+## Project Structure
 
 ```text
 x-cleaner/
-├── manifest.json      # تنظیمات اکستنشن (MV3)
-├── popup.html         # رابط کاربری پاپ‌آپ
-├── popup.css          # استایل رابط کاربری
-├── popup.js           # منطق پاپ‌آپ و کنترل وضعیت
-├── content.js         # اسکریپت اجرا روی X (حذف/لغو ریپست)
-└── icons/             # آیکون‌های اکستنشن
+├── manifest.json      # Extension config (MV3)
+├── popup.html         # Popup UI
+├── popup.css          # Popup styles
+├── popup.js           # Popup logic / state control
+├── content.js         # Runs on X (delete/undo repost)
+└── icons/             # Extension icons
 ```
 
-## 🤝 مشارکت
+## Contributing
 
-پیشنهادها، گزارش باگ و Pull Request همیشه خوش‌آمد هستند.
+Issues and pull requests are welcome.
 
-1. ریپو را Fork کنید
-2. یک Branch بسازید
-3. تغییرات را اعمال و تست کنید
-4. Pull Request ثبت کنید
+1. Fork the repo
+2. Create a branch
+3. Make and test your changes
+4. Open a pull request
 
-## 📄 مجوز
+## License
 
-این پروژه تحت مجوز [MIT](./LICENSE) منتشر شده است.
+This project is licensed under the [MIT License](./LICENSE).
 
 ---
 
 <div align="center">
+  Built for a cleaner timeline 🧹
 </div>

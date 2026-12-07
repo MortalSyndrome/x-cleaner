@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "X Cleaner – پاکسازی توییت‌ها و ریپلای‌ها",
+  "name": "X Cleaner - Clean up your tweets & replies",
   "version": "1.0.0",
-  "description": "حذف خودکار همه‌ی توییت‌ها، ریپلای‌ها و ریپست‌های اکانت خودتان در x.com",
+  "description": "Automatically delete your tweets, replies, and reposts on x.com.",
   "permissions": [
     "storage",
     "scripting",

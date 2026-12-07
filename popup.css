@@ -149,7 +149,7 @@ main { padding: 8px 16px 16px; }
   position: absolute; left: 44px; top: 18px; padding: 0 4px;
   background: var(--md-surface-container);
   color: var(--md-on-surface-variant); font-size: 16px; line-height: 20px;
-  pointer-events: none; transition: all .15s; direction: rtl;
+  pointer-events: none; transition: all .15s;
 }
 .field input:focus ~ label,
 .field input:not(:placeholder-shown) ~ label {

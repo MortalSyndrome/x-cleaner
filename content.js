@@ -4,9 +4,9 @@
 
   const DEFAULTS = {
     running: false,
-    delTweets: true,      // حذف توییت‌ها و ریپلای‌ها
-    undoReposts: true,    // لغو ریپست‌ها
-    delay: 1200,          // تأخیر بین هر عملیات (میلی‌ثانیه)
+    delTweets: true,      // delete tweets and replies
+    undoReposts: true,    // undo reposts
+    delay: 1200,          // delay between actions (ms)
     username: "",
     deleted: 0,
     unreposted: 0,
@@ -14,10 +14,10 @@
     failStreak: 0,
     backoffCycles: 0,
     emptyChecks: 0,
-    status: "آماده"
+    status: "Ready"
   };
 
-  // متن گزینه‌ی Delete در زبان‌های مختلف
+  // "Delete" menu item text across languages
   const DELETE_RE =
     /^(delete|حذف|supprimer|löschen|eliminar|elimina|excluir|удалить|sil|削除|삭제|删除|刪除|verwijderen|usuń|διαγραφή|hapus|xóa|ลบ)/i;
 
@@ -121,7 +121,7 @@
     ));
   }
 
-  // اسکرول تا وقتی که مورد جدیدی پیدا شود یا صفحه تمام شود
+  // Scroll until a new candidate appears or the page ends
   async function scrollUntil(check) {
     let lastHeight = -1;
     let sameCount = 0;
@@ -158,13 +158,13 @@
 
         const user = await resolveUser(s);
         if (!user) {
-          await finish("نام کاربری شناسایی نشد؛ آن را در پاپ‌آپ وارد کنید.");
+          await finish("Could not detect your username. Enter it in the popup.");
           break;
         }
 
         const target = `/${user}/with_replies`;
         if (location.pathname.toLowerCase().replace(/\/$/, "") !== target.toLowerCase()) {
-          await set({ status: "در حال رفتن به صفحه‌ی پروفایل…" });
+          await set({ status: "Navigating to your profile page..." });
           location.assign(target);
           return;
         }
@@ -173,22 +173,22 @@
 
         let cand = findCandidate(user, s);
         if (!cand) {
-          await set({ status: "در حال جست‌وجوی پست‌های بیشتر…" });
+          await set({ status: "Looking for more posts..." });
           const found = await scrollUntil(() => !!findCandidate(user, s));
           const cur = await get();
           if (!cur.running) break;
           if (found) continue;
           if (cur.emptyChecks < 1) {
-            await set({ emptyChecks: cur.emptyChecks + 1, status: "بررسی نهایی…" });
+            await set({ emptyChecks: cur.emptyChecks + 1, status: "Final check..." });
             location.reload();
             return;
           }
-          await finish("تمام شد ✅ پست دیگری پیدا نشد.");
+          await finish("Done. No more posts were found.");
           break;
         }
 
         await set({
-          status: cand.type === "delete" ? "در حال حذف پست…" : "در حال لغو ریپست…"
+          status: cand.type === "delete" ? "Deleting post..." : "Undoing repost..."
         });
 
         let ok = false;
@@ -215,10 +215,10 @@
           await set({ failed: cur.failed + 1, failStreak: streak });
 
           if (streak >= 3) {
-            // احتمالاً محدودیت نرخ (Rate limit) → استراحت با افزایش تدریجی
+            // Likely rate-limited -> back off gradually
             if (cur.backoffCycles >= 5) {
               await finish(
-                "چند بار پشت‌سرهم ناموفق بود؛ احتمالاً X موقتاً محدودیت اعمال کرده. چند ساعت بعد دوباره امتحان کنید."
+                "Too many failures in a row. X may have temporarily rate-limited your account. Try again in a few hours."
               );
               break;
             }
@@ -227,7 +227,7 @@
             for (let t = wait; t > 0; t--) {
               const c = await get();
               if (!c.running) break;
-              await set({ status: `استراحت به‌علت خطا/محدودیت: ${t} ثانیه` });
+              await set({ status: `Paused due to errors/rate limit: ${t}s` });
               await sleep(1000);
             }
             const c = await get();

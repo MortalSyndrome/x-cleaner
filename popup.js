@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 
 const DEFAULTS = {
   running: false, delTweets: true, undoReposts: true, delay: 1200,
-  username: "", deleted: 0, unreposted: 0, failed: 0, status: "آماده"
+  username: "", deleted: 0, unreposted: 0, failed: 0, status: "Ready"
 };
 
 const ICON_INFO = "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z";
@@ -83,7 +83,7 @@ $("dOk").addEventListener("click", async () => {
     delay: Math.max(500, parseInt($("delay").value, 10) || 1200),
     deleted: 0, unreposted: 0, failed: 0,
     failStreak: 0, backoffCycles: 0, emptyChecks: 0,
-    status: "در حال شروع…",
+    status: "Starting...",
     running: true
   });
 
@@ -97,7 +97,7 @@ $("dOk").addEventListener("click", async () => {
 });
 
 $("stop").addEventListener("click", async () => {
-  await api.storage.local.set({ running: false, status: "متوقف شد." });
+  await api.storage.local.set({ running: false, status: "Stopped." });
 });
 
 init();
